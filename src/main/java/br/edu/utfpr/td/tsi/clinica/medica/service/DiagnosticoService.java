@@ -8,7 +8,7 @@ import br.edu.utfpr.td.tsi.clinica.medica.modelo.TipoAtendimento;
 
 public interface DiagnosticoService {
 	void salvar(Diagnostico diagnostico);
-	List<DiagnosticoListagemDTO> listarParaListagem(String idMedico, String idPaciente, TipoAtendimento tipo);
+	List<DiagnosticoListagemDTO> listarParaListagem(String idMedico, String idPaciente, TipoAtendimento tipo, String termo);
 	Diagnostico buscarPorId(String id);
 	void remover(String id);
 	void alterar(Diagnostico diagnostico);	

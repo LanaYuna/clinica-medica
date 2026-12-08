@@ -46,14 +46,14 @@ public class DiagnosticoServiceImpl implements DiagnosticoService {
 	}
 	
 	@Override
-	public List<DiagnosticoListagemDTO> listarParaListagem(String idMedico, String idPaciente, TipoAtendimento tipo) {
+	public List<DiagnosticoListagemDTO> listarParaListagem(String idMedico, String idPaciente, TipoAtendimento tipo, String termo) {
 		
 		List<Diagnostico> diagnosticos;
 		
-		if (estaVazio(idMedico) && estaVazio(idPaciente) && tipo == null) {
+		if (estaVazio(idMedico) && estaVazio(idPaciente) && tipo == null && estaVazio(termo)) {
 			diagnosticos = diagnosticoRepository.findAll();
 		} else {
-			List<String> ids = indexador.procurar(idMedico, idPaciente, tipo);
+			List<String> ids = indexador.procurar(idMedico, idPaciente, tipo, termo);
 			diagnosticos = diagnosticoRepository.findAllById(ids);
 		}
 		
