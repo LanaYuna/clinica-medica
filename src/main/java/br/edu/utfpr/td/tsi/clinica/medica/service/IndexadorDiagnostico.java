@@ -23,10 +23,14 @@ public class IndexadorDiagnostico {
 	private static final String URL_SOLR = "http://localhost:8983/solr";
 	private static final String CORE = "diagnosticos";
 
-	
+
 	private static final String CAMPO_MEDICO = "idMedico_s";
 	private static final String CAMPO_PACIENTE = "idPaciente_s";
 	private static final String CAMPO_TIPO = "tipoAtendimento_s";
+
+	private static final String CAMPO_SINTOMAS = "sintomas_txt_pt";
+	private static final String CAMPO_DESCRICAO = "descricao_txt_pt";
+	private static final String CAMPO_MEDICAMENTOS = "medicamentos_txt_pt";
 
 	private final SolrClient solr;
 
@@ -67,10 +71,19 @@ public class IndexadorDiagnostico {
 		}
 	}
 
-	public List<String> procurar(String idMedico, String idPaciente, TipoAtendimento tipo) {
+	public List<String> procurar(String idMedico, String idPaciente, TipoAtendimento tipo, String termo) {
 		List<String> ids = new ArrayList<>();
 
-		SolrQuery query = new SolrQuery("*:*");
+		SolrQuery query;
+		if (termo == null || termo.trim().isEmpty()) {
+			query = new SolrQuery("*:*");
+		} else {
+			query = new SolrQuery(termo.trim());
+			query.set("defType", "edismax");
+			query.set("qf", CAMPO_SINTOMAS + " " + CAMPO_DESCRICAO + " " + CAMPO_MEDICAMENTOS);
+			query.set("mm", "100%");
+		}
+
 		query.setFields("id");
 		query.setRows(10000);
 
@@ -93,7 +106,6 @@ public class IndexadorDiagnostico {
 
 	private void adicionarFiltro(SolrQuery query, String campo, String valor) {
 		if (valor != null && !valor.trim().isEmpty()) {
-			
 			query.addFilterQuery("{!term f=" + campo + "}" + valor.trim());
 		}
 	}
@@ -104,6 +116,9 @@ public class IndexadorDiagnostico {
 		document.addField(CAMPO_MEDICO, diagnostico.getIdMedico());
 		document.addField(CAMPO_PACIENTE, diagnostico.getIdPaciente());
 		document.addField(CAMPO_TIPO, diagnostico.getTipoAtendimento().name());
+		document.addField(CAMPO_SINTOMAS, diagnostico.getSintomas());
+		document.addField(CAMPO_DESCRICAO, diagnostico.getDescricao());
+		document.addField(CAMPO_MEDICAMENTOS, diagnostico.getMedicamentos());
 		return document;
 	}
 
