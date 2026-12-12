@@ -28,9 +28,9 @@ public class IndexadorDiagnostico {
 	private static final String CAMPO_PACIENTE = "idPaciente_s";
 	private static final String CAMPO_TIPO = "tipoAtendimento_s";
 
-	private static final String CAMPO_SINTOMAS = "sintomas_txt_pt";
-	private static final String CAMPO_DESCRICAO = "descricao_txt_pt";
-	private static final String CAMPO_MEDICAMENTOS = "medicamentos_txt_pt";
+	private static final String CAMPO_SINTOMAS = "sintomas";
+	private static final String CAMPO_DESCRICAO = "descricao";
+	private static final String CAMPO_MEDICAMENTOS = "medicamentos";
 
 	private final SolrClient solr;
 
