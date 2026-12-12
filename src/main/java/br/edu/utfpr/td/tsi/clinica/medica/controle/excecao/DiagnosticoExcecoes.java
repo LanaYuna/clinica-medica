@@ -33,7 +33,7 @@ public class DiagnosticoExcecoes {
         model.addAttribute("diagnosticoEncontrado", diagnostico);
         model.addAttribute("pacientes", pacienteService.listarTodos());
         model.addAttribute("medicos", medicoService.listarTodos());
-        model.addAttribute("tiposAtendimento", List.of(TipoAtendimento.values()));
+        model.addAttribute("tiposAtendimento", List.of(TipoAtendimento.values())); 
         model.addAttribute("mensagemErro", ex.getMessage());
 
         return diagnostico.getId() == null

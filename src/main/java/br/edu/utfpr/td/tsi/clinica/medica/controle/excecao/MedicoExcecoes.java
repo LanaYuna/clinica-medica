@@ -16,7 +16,7 @@ public class MedicoExcecoes {
 
     @ExceptionHandler(ValidacaoException.class)
     public String tratar(ValidacaoException ex, Model model) {
-
+ 
         Medico medico = ex.getDados() instanceof Medico m
                 ? m
                 : new Medico();
