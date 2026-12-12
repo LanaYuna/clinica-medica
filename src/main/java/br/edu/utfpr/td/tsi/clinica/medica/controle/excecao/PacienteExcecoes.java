@@ -15,15 +15,8 @@ public class PacienteExcecoes {
 
     @ExceptionHandler(ValidacaoException.class)
     public String tratar(ValidacaoException ex, Model model) {
-    	
-    	System.out.println("ENTROU NO PACIENTE EXCECOES!");
-        System.out.println("ERRO: " + ex.getMessage());
         
         Paciente paciente = ex.getDados() instanceof Paciente p ? p : new Paciente();
-
-        if (paciente.getEndereco() == null) {
-            paciente.setEndereco(new Endereco()); 
-        }
 
         model.addAttribute("pacienteEncontrado", paciente);  
         model.addAttribute("mensagemErro", ex.getMessage());
